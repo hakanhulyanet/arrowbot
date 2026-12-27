@@ -6,6 +6,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -o "*.zip" -d p
+      - run: |
+          f=p/src/main/java/bot/BotService.kt
+          sed -i 's/"com.arrowpuzzles") return stop("Oyun açık değil: $app")/target) return stop("Uygulama degisti")/' $f
+          sed -i 's/private var running = false/private var running = false; private var target: String? = null/' $f
+          sed -i 's/running = on$/running = on; if (on) target = rootInActiveWindow?.packageName?.toString()/' $f
+          sed -i 's/set(false); Toast/set(false); button.text = msg; Toast/' $f
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
