@@ -6,7 +6,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -o "*.zip" -d p
-      - run: cp BotService*.kt p/src/main/java/bot/BotService.kt
+      - run: cp  Bot2.kt p/src/main/java/bot/BotService.kt
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
